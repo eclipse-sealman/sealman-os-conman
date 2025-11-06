@@ -36,7 +36,10 @@ GLOBAL_ROUTES = [
 ]
 TYPES = ["nat", "local", "unicast", "broadcast", "multicast"] + GLOBAL_ROUTES
 SCOPES = ["link", "host", "global"]
-MPA = 200
+# each route can have numerical id of entity responsible for adding it
+# which are defined in /etc/iproute2/rt_protos
+# We've chosen this number to mark routes installed by our mgmtd daemons
+RTPROTO_MPA = 200
 DEFAULT_VLAN_METRIC = 101
 
 LAN_WIFI_INTERFACES = list(get_lan_interfaces() | get_wifi_interfaces())
