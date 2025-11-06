@@ -28,7 +28,7 @@ from pyroute2.netlink.exceptions import NetlinkError  # type: ignore
 
 # Local imports
 import mpa.communication.topics as topics
-from .common import GLOBAL_ROUTES, MPA, NetlinkEvents, SCOPES, TYPES
+from .common import GLOBAL_ROUTES, RTPROTO_MPA, NetlinkEvents, SCOPES, TYPES
 from mpa.common.common import RESPONSE_OK, add_or_merge
 from mpa.communication import client as com_client
 from mpa.communication.affirmable_preset_actions import AffirmablePresetActionsBase, ROLLBACK_WARNING
@@ -413,7 +413,7 @@ def load_rules_from_config(config_name: Optional[str] = None) -> str:
             args = {
                 "dst": str(route_config.network),
                 "type": route_config.type,
-                "proto": MPA,
+                "proto": RTPROTO_MPA,
                 "priority": route_config.metric
             }
             # .scope is a string and if it is empty we should not add it to args
@@ -486,7 +486,7 @@ def load_rules(message: bytes) -> Mapping[str, str]:
     return {"status": status}
 
 
-def flush_routing_rules(protocol: int = MPA) -> str:
+def flush_routing_rules(protocol: int = RTPROTO_MPA) -> str:
     with IPRoute() as ipr:
         status: str = str(ipr.flush_routes(proto=protocol))  # this is an empty list sometimes
     logger.info(f"Routes flush status: {status}")
