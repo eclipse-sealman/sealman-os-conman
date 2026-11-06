@@ -66,6 +66,8 @@ def download_logs(message: bytes) -> bytes:
     zip_buffer = BytesIO()
     with ZipFile(zip_buffer, "a", ZIP_DEFLATED, False) as zip_file:
         add_string_as_file(zip_file, get_serial_number(), Path('eg-serial-number'))
+        # Note: Reading /var/log/boot.log as the mgmtd user relies on 0644
+        # permissions set by the custom plymouth patch
         for file in chain(log_directory.glob('*.log*'), version_files):
             add_file(zip_file, file)
 
